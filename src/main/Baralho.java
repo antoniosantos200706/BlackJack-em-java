@@ -1,4 +1,8 @@
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.Collections;
+import java.util.Deque;
+import java.util.Iterator;
+import java.util.List;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 public class Baralho implements Iterable<Carta> {
@@ -17,7 +21,6 @@ public class Baralho implements Iterable<Carta> {
         // Insere as cartas na pilha
         listaCartas.forEach( stack::push);
     }
-
 
     public Iterator<Carta> iterator() {
         return this.stack.iterator();
