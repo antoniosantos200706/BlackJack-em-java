@@ -43,6 +43,7 @@ public class Jogo {
              }
         }
     }
+
     public void turnoJogadorNaopedir(){
         if (vezDeJogador && !jogoTreminado){
             this.vezDeJogador = false;
