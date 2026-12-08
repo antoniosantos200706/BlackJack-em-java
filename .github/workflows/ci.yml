@@ -1,0 +1,32 @@
+name: Java CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Compile production code
+        run: |
+          mkdir -p build/main
+          javac -d build/main src/main/*.java
+
+      - name: Compile test code
+        run: |
+          mkdir -p build/test
+          javac -cp build/main -d build/test src/test/*.java
+
+      - name: Run tests
+        run: java -ea -cp build/main:build/test Test
