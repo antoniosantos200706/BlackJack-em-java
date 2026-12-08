@@ -18,15 +18,5 @@ jobs:
           distribution: temurin
           java-version: "21"
 
-      - name: Compile production code
-        run: |
-          mkdir -p build/main
-          javac -d build/main src/main/*.java
-
-      - name: Compile test code
-        run: |
-          mkdir -p build/test
-          javac -cp build/main -d build/test src/test/*.java
-
-      - name: Run tests
-        run: java -ea -cp build/main:build/test Test
+      - name: Run tests with Maven
+        run: mvn -B test

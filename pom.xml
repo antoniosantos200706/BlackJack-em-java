@@ -53,7 +53,7 @@
                             <arguments>
                                 <argument>-ea</argument>
                                 <argument>-classpath</argument>
-                                <classpath scope="test"/>
+                                <argument>${project.build.outputDirectory}${path.separator}${project.build.testOutputDirectory}</argument>
                                 <argument>Test</argument>
                             </arguments>
                         </configuration>

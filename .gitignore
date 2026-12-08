@@ -33,3 +33,4 @@ bin/
 to-exclude
 *.class
 .class
+target/
