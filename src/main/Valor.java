@@ -1,5 +1,4 @@
 public enum Valor {
-    um(1),
     dois(2),
     tres(3),
     quatro(4),
@@ -12,7 +11,7 @@ public enum Valor {
     As(11),
     As1(1),
     rainha(10),
-    valete(10) ,
+    valete(10),
     rei(10);
     private final int valor;
 

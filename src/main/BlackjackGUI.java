@@ -1,3 +1,9 @@
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.Font;
+import java.awt.GridLayout;
+import java.util.List;
+
 import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JFrame;
@@ -7,11 +13,6 @@ import javax.swing.JSpinner;
 import javax.swing.SpinnerNumberModel;
 import javax.swing.SwingConstants;
 import javax.swing.SwingUtilities;
-import java.awt.BorderLayout;
-import java.awt.Color;
-import java.awt.Font;
-import java.awt.GridLayout;
-import java.util.List;
 
 /** Interface gráfica Swing para jogar Blackjack. */
 public class BlackjackGUI extends JFrame {
@@ -21,7 +22,8 @@ public class BlackjackGUI extends JFrame {
     private final JLabel dealerCartas = new JLabel("—", SwingConstants.CENTER);
     private final JLabel jogadorLabel = new JLabel("Jogador", SwingConstants.CENTER);
     private final JLabel jogadorCartas = new JLabel("—", SwingConstants.CENTER);
-    private final JLabel estadoLabel = new JLabel("Escolha uma aposta para começar.", SwingConstants.CENTER);
+    private final JLabel estadoLabel =
+            new JLabel("Escolha uma aposta para começar.", SwingConstants.CENTER);
     private final JSpinner aposta = new JSpinner(new SpinnerNumberModel(10, 1, 250, 5));
     private final JButton iniciarButton = new JButton("Começar ronda");
     private final JButton pedirButton = new JButton("Pedir carta");
@@ -61,7 +63,12 @@ public class BlackjackGUI extends JFrame {
         inferior.add(estadoLabel, BorderLayout.NORTH);
         JPanel controlos = new JPanel();
         controlos.setOpaque(false);
-        controlos.add(new JLabel("Aposta:") {{ setForeground(Color.WHITE); }});
+        controlos.add(
+                new JLabel("Aposta:") {
+                    {
+                        setForeground(Color.WHITE);
+                    }
+                });
         controlos.add(aposta);
         controlos.add(iniciarButton);
         controlos.add(pedirButton);
@@ -80,9 +87,10 @@ public class BlackjackGUI extends JFrame {
     private JPanel area(JLabel titulo, JLabel cartas) {
         JPanel painel = new JPanel(new BorderLayout(5, 8));
         painel.setBackground(new Color(22, 115, 76));
-        painel.setBorder(BorderFactory.createCompoundBorder(
-                BorderFactory.createLineBorder(new Color(210, 190, 130), 2),
-                BorderFactory.createEmptyBorder(12, 12, 12, 12)));
+        painel.setBorder(
+                BorderFactory.createCompoundBorder(
+                        BorderFactory.createLineBorder(new Color(210, 190, 130), 2),
+                        BorderFactory.createEmptyBorder(12, 12, 12, 12)));
         titulo.setForeground(Color.WHITE);
         titulo.setFont(new Font(Font.SANS_SERIF, Font.BOLD, 18));
         cartas.setForeground(Color.WHITE);
@@ -139,19 +147,28 @@ public class BlackjackGUI extends JFrame {
         int pontosJogador = jogo.getJogador().getPontos();
         int pontosDealer = jogo.getDealer().getPontos();
         if (jogo.getJogador().excedeu()) estadoLabel.setText("Passaste os 21. Perdeste a ronda.");
-        else if (pontosDealer > 21 || pontosJogador > pontosDealer) estadoLabel.setText("Ganhaste a ronda!");
-        else if (pontosJogador == pontosDealer) estadoLabel.setText("Empate. A aposta foi devolvida.");
+        else if (pontosDealer > 21 || pontosJogador > pontosDealer)
+            estadoLabel.setText("Ganhaste a ronda!");
+        else if (pontosJogador == pontosDealer)
+            estadoLabel.setText("Empate. A aposta foi devolvida.");
         else estadoLabel.setText("O dealer ganhou a ronda.");
     }
 
     private void atualizar() {
         saldoLabel.setText("Saldo: " + jogo.getJogador().getSaldo() + " €");
         List<Carta> maoDealer = jogo.getDealer().getMao();
-        boolean esconderPrimeira = rondaIniciada && jogo.isVezDeJogador() && !jogo.isJogoTreminado();
+        boolean esconderPrimeira =
+                rondaIniciada && jogo.isVezDeJogador() && !jogo.isJogoTreminado();
         dealerCartas.setText(formatarMao(maoDealer, esconderPrimeira));
         jogadorCartas.setText(formatarMao(jogo.getJogador().getMao(), false));
-        dealerLabel.setText("Dealer" + (esconderPrimeira ? "" : " — " + jogo.getDealer().getPontos() + " pontos"));
-        jogadorLabel.setText("Jogador" + (rondaIniciada ? " — " + jogo.getJogador().getPontos() + " pontos" : ""));
+        dealerLabel.setText(
+                "Dealer"
+                        + (esconderPrimeira
+                                ? ""
+                                : " — " + jogo.getDealer().getPontos() + " pontos"));
+        jogadorLabel.setText(
+                "Jogador"
+                        + (rondaIniciada ? " — " + jogo.getJogador().getPontos() + " pontos" : ""));
         boolean emJogo = rondaIniciada && !jogo.isJogoTreminado();
         iniciarButton.setEnabled(!rondaIniciada && jogo.getJogador().getSaldo() > 0);
         aposta.setEnabled(!rondaIniciada && jogo.getJogador().getSaldo() > 0);
@@ -171,7 +188,9 @@ public class BlackjackGUI extends JFrame {
                 texto.append("🂠");
             } else {
                 Carta carta = mao.get(i);
-                texto.append(nomeValor(carta.getValor())).append(" ").append(simbolo(carta.getNipe()));
+                texto.append(nomeValor(carta.getValor()))
+                        .append(" ")
+                        .append(simbolo(carta.getNipe()));
             }
         }
         return texto.toString();
@@ -180,7 +199,6 @@ public class BlackjackGUI extends JFrame {
     private String nomeValor(Valor valor) {
         return switch (valor) {
             case As, As1 -> "Ás";
-            case um -> "1";
             case dois -> "2";
             case tres -> "3";
             case quatro -> "4";
