@@ -1,7 +1,4 @@
 public enum Nipes {
     // os nipes das cartas
-    espadas,
-    ouros,
-    copas,
-    paus,
+    espadas, ouros, copas, paus,
 }

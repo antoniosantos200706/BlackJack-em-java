@@ -4,4 +4,3 @@ public class Main {
         System.out.println(Valor.dez.getValorNumerico());
     }
 }
-

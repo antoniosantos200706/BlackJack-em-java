@@ -6,14 +6,14 @@ public class Jogo {
     private boolean jogoTreminado;
 
     public Jogo() {
-    this.dealer = new Dealer();
-    this.jogador = new Jogador(false);
-    this.baralho = new Baralho();
+        this.dealer = new Dealer();
+        this.jogador = new Jogador(false);
+        this.baralho = new Baralho();
     }
 
-    public void iniciarJogo(int aposta){
+    public void iniciarJogo(int aposta) {
 
-        if(aposta > 0 && aposta <= jogador.getSaldo() ) {
+        if (aposta > 0 && aposta <= jogador.getSaldo()) {
             this.jogador.apostar(aposta);
             this.jogador.adicionarSaldo(-aposta);
 
@@ -28,24 +28,25 @@ public class Jogo {
             this.vezDeJogador = true;
             this.jogoTreminado = false;
 
-            if( jogador.getPontos() == 21) turnoJogadorNaopedir();
+            if (jogador.getPontos() == 21)
+                turnoJogadorNaopedir();
         }
     }
 
-    public void turnoJogadorPedir(){
-        if (vezDeJogador && !jogoTreminado){
+    public void turnoJogadorPedir() {
+        if (vezDeJogador && !jogoTreminado) {
             jogador.adicionarCarta(baralho.tirarCarta());
 
-             if(jogador.excedeu()){
+            if (jogador.excedeu()) {
                 this.vezDeJogador = false;
                 this.jogoTreminado = true;
-                 dealer.getMao().get(0).setParaCima();
-             }
+                dealer.getMao().get(0).setParaCima();
+            }
         }
     }
 
-    public void turnoJogadorNaopedir(){
-        if (vezDeJogador && !jogoTreminado){
+    public void turnoJogadorNaopedir() {
+        if (vezDeJogador && !jogoTreminado) {
             this.vezDeJogador = false;
             turnoDealer();
             resolverResultado();
@@ -53,11 +54,11 @@ public class Jogo {
         }
     }
 
-    public void turnoDealer(){
-       while (dealer.dealerTiraCarta(dealer.getPontos())){
-           dealer.adicionarCarta(baralho.tirarCarta());
-       }
-       dealer.getMao().get(0).setParaCima();
+    public void turnoDealer() {
+        while (dealer.dealerTiraCarta(dealer.getPontos())) {
+            dealer.adicionarCarta(baralho.tirarCarta());
+        }
+        dealer.getMao().get(0).setParaCima();
     }
 
     public void resolverResultado() {
@@ -70,7 +71,7 @@ public class Jogo {
         }
 
         if (dealer.excedeu() || pontosJ > pontosD) {
-            if (pontosJ == 21 && jogador.getMao().size()==2 ) {
+            if (pontosJ == 21 && jogador.getMao().size() == 2) {
                 jogador.adicionarSaldo(aposta + (aposta * 3) / 2);
             } else {
                 jogador.adicionarSaldo(aposta * 2);
@@ -79,21 +80,30 @@ public class Jogo {
             jogador.adicionarSaldo(aposta);
         }
     }
-    public void proximoJogo(){
+    public void proximoJogo() {
         this.jogador.limparjogo();
         this.dealer.limparJogo();
         this.vezDeJogador = false;
         this.jogoTreminado = false;
     }
 
-    public boolean isJogoTreminado() {return jogoTreminado;}
+    public boolean isJogoTreminado() {
+        return jogoTreminado;
+    }
 
-    public boolean isVezDeJogador() {return vezDeJogador;}
+    public boolean isVezDeJogador() {
+        return vezDeJogador;
+    }
 
-    public Dealer getDealer() {return dealer;}
+    public Dealer getDealer() {
+        return dealer;
+    }
 
-    public Jogador getJogador() {return jogador;}
+    public Jogador getJogador() {
+        return jogador;
+    }
 
-    public Baralho getBaralho() {return baralho;}
+    public Baralho getBaralho() {
+        return baralho;
+    }
 }
-

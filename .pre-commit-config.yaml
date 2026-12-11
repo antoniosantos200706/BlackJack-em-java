@@ -7,8 +7,11 @@ repos:
       - id: check-yaml
       - id: check-added-large-files
 
-  - repo: https://github.com/macisamuele/language-formatters-pre-commit-hooks
-    rev: v2.14.0
+  - repo: local
     hooks:
-      - id: pretty-format-java
-        args: [--aosp]
+      - id: java-format
+        name: Formatar Java (Eclipse JDT)
+        entry: mvn -q formatter:format
+        language: system
+        files: \.java$
+        pass_filenames: false

@@ -10,14 +10,11 @@ public class Baralho implements Iterable<Carta> {
     private final Deque<Carta> stack = new ArrayDeque<>(52);
 
     public Baralho() {
-        List<Carta> listaCartas =
-                Stream.of(Nipes.values())
-                        .flatMap(
-                                n ->
-                                        Stream.of(Valor.values())
-                                                .filter(v -> v != Valor.As1)
-                                                .map(v -> new Carta(v, n)))
-                        .collect(Collectors.toList());
+        List<Carta> listaCartas = Stream.of(Nipes.values())
+                .flatMap(n -> Stream.of(Valor.values())
+                        .filter(v -> v != Valor.As1)
+                        .map(v -> new Carta(v, n)))
+                .collect(Collectors.toList());
 
         // Baralha a lista
         Collections.shuffle(listaCartas);
