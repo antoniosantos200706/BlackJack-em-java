@@ -53,18 +53,22 @@
             const container = document.getElementById("game-container");
 
             try {
-                await cheerpjInit();
+                await cheerpjInit({ version: 11 });
                 cheerpjCreateDisplay(980, 740, container);
                 statusEl.textContent = "A iniciar a mesa...";
 
-                const basePath = window.location.pathname.replace(/\/[^/]*$/, "");
+                const path = window.location.pathname;
+                const basePath = path.endsWith("/")
+                    ? path.slice(0, -1)
+                    : path.replace(/\/[^/]*\.html$/i, "");
                 const jarPath = "/app" + basePath + "/blackjack.jar";
                 statusEl.style.display = "none";
 
                 await cheerpjRunJar(jarPath);
             } catch (err) {
                 statusEl.style.display = "block";
-                statusEl.textContent = "Erro ao iniciar o jogo: " + err.message;
+                const msg = (err && err.message) ? err.message : String(err);
+                statusEl.textContent = "Erro ao iniciar o jogo: " + msg;
                 console.error(err);
             }
         }
