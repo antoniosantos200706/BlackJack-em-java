@@ -34,7 +34,8 @@ public class BlackjackGUI extends JFrame {
             SwingConstants.CENTER);
     private final JPanel dealerCartas = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 4));
     private final JPanel jogadorCartas = new JPanel(new FlowLayout(FlowLayout.CENTER, 12, 4));
-    private final JSpinner aposta = new JSpinner(new SpinnerNumberModel(10, 5, 250, 5));
+    private final JSpinner aposta = new JSpinner(
+            new SpinnerNumberModel(10, 5, Integer.MAX_VALUE, 5));
     private final JButton iniciarButton = new JButton("COMEÇAR RONDA");
     private final JButton pedirButton = new JButton("PEDIR CARTA");
     private final JButton pararButton = new JButton("FICAR");
