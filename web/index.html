@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blackjack · Mesa Royale</title>
+    <script src="https://cjrtnc.leaningtech.com/3.0/cj3loader.js"></script>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at top, #18222d 0%, #0b1016 70%, #070a0e 100%);
+            color: #f3ecd8;
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            padding: 20px;
+        }
+
+        #status {
+            margin-bottom: 12px;
+            font-size: 0.95rem;
+            letter-spacing: 0.03em;
+            color: #d6c38d;
+        }
+
+        #game-container {
+            width: 980px;
+            height: 740px;
+            max-width: 100%;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+            border: 1px solid rgba(230, 190, 92, 0.25);
+            background: #052a22;
+        }
+    </style>
+</head>
+<body>
+    <div id="status">A carregar Blackjack (CheerpJ 3.0)...</div>
+    <div id="game-container"></div>
+
+    <script>
+        async function startGame() {
+            const statusEl = document.getElementById("status");
+            const container = document.getElementById("game-container");
+
+            try {
+                await cheerpjInit();
+                cheerpjCreateDisplay(980, 740, container);
+                statusEl.textContent = "A iniciar a mesa...";
+
+                const basePath = window.location.pathname.replace(/\/[^/]*$/, "");
+                const jarPath = "/app" + basePath + "/blackjack.jar";
+                statusEl.style.display = "none";
+
+                await cheerpjRunJar(jarPath);
+            } catch (err) {
+                statusEl.style.display = "block";
+                statusEl.textContent = "Erro ao iniciar o jogo: " + err.message;
+                console.error(err);
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", startGame);
+    </script>
+</body>
+</html>

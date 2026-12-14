@@ -25,26 +25,61 @@ public class Carta {
     public String toString() {
         StringBuilder sb = new StringBuilder("valor: ");
         switch (this.valor) {
-            case Valor.As, Valor.As1 -> sb.append("Ás");
-            case Valor.dois -> sb.append("2");
-            case Valor.tres -> sb.append("3");
-            case Valor.quatro -> sb.append("4");
-            case Valor.cinco -> sb.append("5");
-            case Valor.seis -> sb.append("6");
-            case Valor.sete -> sb.append("7");
-            case Valor.oito -> sb.append("8");
-            case Valor.nove -> sb.append("9");
-            case Valor.dez -> sb.append("10");
-            case Valor.valete -> sb.append("Valete");
-            case Valor.rainha -> sb.append("Dama");
-            case Valor.rei -> sb.append("Rei");
+            case As :
+            case As1 :
+                sb.append("Ás");
+                break;
+            case dois :
+                sb.append("2");
+                break;
+            case tres :
+                sb.append("3");
+                break;
+            case quatro :
+                sb.append("4");
+                break;
+            case cinco :
+                sb.append("5");
+                break;
+            case seis :
+                sb.append("6");
+                break;
+            case sete :
+                sb.append("7");
+                break;
+            case oito :
+                sb.append("8");
+                break;
+            case nove :
+                sb.append("9");
+                break;
+            case dez :
+                sb.append("10");
+                break;
+            case valete :
+                sb.append("Valete");
+                break;
+            case rainha :
+                sb.append("Dama");
+                break;
+            case rei :
+                sb.append("Rei");
+                break;
         }
         sb.append("  Nipe: ");
         switch (this.nipe) {
-            case Nipes.espadas -> sb.append("Espadas (♠)");
-            case Nipes.paus -> sb.append("Paus (♣)");
-            case Nipes.copas -> sb.append("Copas (♥)");
-            case Nipes.ouros -> sb.append("Ouros (♦)");
+            case espadas :
+                sb.append("Espadas (♠)");
+                break;
+            case paus :
+                sb.append("Paus (♣)");
+                break;
+            case copas :
+                sb.append("Copas (♥)");
+                break;
+            case ouros :
+                sb.append("Ouros (♦)");
+                break;
         }
         return sb.toString();
     }
