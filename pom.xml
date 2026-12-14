@@ -10,11 +10,15 @@
     <name>Blackjack</name>
 
     <properties>
-        <maven.compiler.release>21</maven.compiler.release>
+        <maven.compiler.source>11</maven.compiler.source>
+        <maven.compiler.target>11</maven.compiler.target>
+        <maven.compiler.release>11</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <main.class>BlackjackGUI</main.class>
     </properties>
 
     <build>
+        <finalName>blackjack</finalName>
         <sourceDirectory>src/main</sourceDirectory>
         <testSourceDirectory>src/test</testSourceDirectory>
 
@@ -33,9 +37,9 @@
                     <sourceDirectory>${project.basedir}/src/main</sourceDirectory>
                     <testSourceDirectory>${project.basedir}/src/test</testSourceDirectory>
                     <configFile>${project.basedir}/config/java-formatter.xml</configFile>
-                    <compilerCompliance>21</compilerCompliance>
-                    <compilerSource>21</compilerSource>
-                    <compilerTargetPlatform>21</compilerTargetPlatform>
+                    <compilerCompliance>11</compilerCompliance>
+                    <compilerSource>11</compilerSource>
+                    <compilerTargetPlatform>11</compilerTargetPlatform>
                 </configuration>
             </plugin>
 
@@ -53,7 +57,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
                 <configuration>
-                    <mainClass>BlackjackGUI</mainClass>
+                    <mainClass>${main.class}</mainClass>
                 </configuration>
                 <executions>
                     <execution>
@@ -70,6 +74,27 @@
                                 <argument>${project.build.outputDirectory}${path.separator}${project.build.testOutputDirectory}</argument>
                                 <argument>Test</argument>
                             </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <phase>package</phase>
+                        <goals>
+                            <goal>shade</goal>
+                        </goals>
+                        <configuration>
+                            <transformers>
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
+                                    <mainClass>${main.class}</mainClass>
+                                </transformer>
+                            </transformers>
                         </configuration>
                     </execution>
                 </executions>
